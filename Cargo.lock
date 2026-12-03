@@ -77,6 +77,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
 
 [[package]]
+name = "arc-swap"
+version = "1.9.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "84a22b5d51209f6de83d37a0b33d320acb8da88823e42a94c075140708f032a5"
+dependencies = [
+ "rustversion",
+]
+
+[[package]]
 name = "async-trait"
 version = "0.1.92"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -911,10 +920,20 @@ dependencies = [
 ]
 
 [[package]]
-name = "iii-helpers"
-version = "0.24.6"
+name = "iii-filter"
+version = "0.27.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3a6af460c1ecd277c99d375fb6b1c652639520148ddad304f424a3d9cd97b5d1"
+checksum = "e75eb258d07d6007f25831a42e7f4ba5d975ea2526efe1539c7ea85f4f8dc1d4"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "iii-helpers"
+version = "0.27.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "04d804c6d56dc6e20b1d3583a4a70dea5d2adf4e63259dc935c1b8bd6b17d1c3"
 dependencies = [
  "futures-util",
  "opentelemetry",
@@ -933,13 +952,16 @@ dependencies = [
 
 [[package]]
 name = "iii-sdk"
-version = "0.24.6"
+version = "0.27.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "33696540e03a6d9650009c4091d1aee78f7caa3fbd8a2375d75032d83000604f"
+checksum = "097a013cca4a5b5e4d1ce192b62eb80f88cbd427bb33288ff3449a5d4db7cf56"
 dependencies = [
+ "arc-swap",
  "async-trait",
+ "bytes",
  "futures-util",
  "hostname",
+ "iii-filter",
  "iii-helpers",
  "reqwest",
  "schemars",
